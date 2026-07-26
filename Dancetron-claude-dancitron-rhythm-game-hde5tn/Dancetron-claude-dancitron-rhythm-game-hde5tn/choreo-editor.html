@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1a0b3a" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <title>Dancitron — Choreography Editor (dev tool)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <script src="vendor/tf.min.js"></script>
+  <script src="vendor/pose-detection.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">💃 Dancitron<span class="dot">.</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="songs.html">Songs</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>🎬 Choreography Editor</h1>
+      <p class="muted">
+        Internal dev tool — not part of the party-mode flow. Load a
+        reference video, let MoveNet track the single dancer in it, scrub
+        to a moment, and record that pose as a "target keyframe". Export
+        the result as a choreography JSON file for <code>data/choreography/</code>.
+        See README.md → "Choreography authoring pipeline" for the full
+        explanation of how this feeds into live scoring.
+      </p>
+
+      <div class="card">
+        <div class="flex gap wrap">
+          <label class="btn secondary" style="cursor:pointer;">
+            📂 Load Video File
+            <input type="file" id="video-file-input" accept="video/*" class="hidden" />
+          </label>
+          <input type="text" id="song-id-input" placeholder="song id (e.g. my-new-song)" style="max-width:260px;" />
+          <span class="muted" id="model-status">Model not loaded yet</span>
+        </div>
+      </div>
+
+      <div class="editor-layout mt-lg">
+        <div class="video-pane card">
+          <div class="video-wrap">
+            <video id="editor-video" controls></video>
+            <canvas id="editor-canvas"></canvas>
+          </div>
+          <div class="flex gap wrap mt">
+            <button id="step-back-btn" class="secondary">⏮ -0.1s</button>
+            <button id="step-fwd-btn" class="secondary">+0.1s ⏭</button>
+            <span class="muted" id="time-display">t = 0.000s</span>
+          </div>
+          <div class="btn-row">
+            <button id="record-btn" disabled>📸 Record Keyframe at Current Time</button>
+            <label class="flex gap" style="cursor:pointer;">
+              <input type="checkbox" id="auto-capture-toggle" /> Auto-capture every
+              <input type="text" id="auto-capture-interval" value="0.2" style="width:60px;" /> s while playing
+            </label>
+          </div>
+        </div>
+
+        <div class="keyframes-pane card">
+          <h3>Recorded Keyframes (<span id="keyframe-count">0</span>)</h3>
+          <div id="keyframe-list" class="keyframe-list"></div>
+          <div class="btn-row">
+            <button id="export-btn" class="accent2">💾 Export JSON</button>
+            <label class="btn secondary" style="cursor:pointer;">
+              📂 Import Existing
+              <input type="file" id="import-file-input" accept="application/json" class="hidden" />
+            </label>
+            <button id="clear-btn" class="danger">🗑 Clear All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">Dancitron dev tool — output goes in data/choreography/&lt;song-id&gt;.json</footer>
+
+  <script type="module" src="js/choreo-editor.js"></script>
+  <script type="module" src="js/pwa-register.js"></script>
+</body>
+</html>

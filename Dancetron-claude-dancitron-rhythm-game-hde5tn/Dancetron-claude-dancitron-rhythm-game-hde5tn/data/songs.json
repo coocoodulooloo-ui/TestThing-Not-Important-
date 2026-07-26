@@ -1,0 +1,16 @@
+{
+  "_comment": "Song catalog for Dancitron. See README.md 'Adding a new song' for the step-by-step process. Each entry: id (must match choreography songId), title, artist, bpm, durationSec, video path, thumbnail path, choreography JSON path, and which difficulties are available.",
+  "songs": [
+    {
+      "id": "shoes-that-move",
+      "title": "Shoes That Move",
+      "artist": "Original song, performed and recorded by the family",
+      "bpm": 100,
+      "durationSec": 93,
+      "video": "assets/videos/shoes-that-move.mp4",
+      "thumbnail": "assets/videos/shoes-that-move-thumb.jpg",
+      "choreography": "data/choreography/shoes-that-move.json",
+      "difficulties": ["easy", "medium", "hard"]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+/* Gameplay-screen-only layout. Kept separate from style.css because this
+   page's layout (fullscreen stage, overlay canvas, HUD bar) is quite
+   different from the rest of the site's card/grid pages. */
+
+body.game-body {
+  background: #05010c;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse at top, var(--bg-bottom), var(--bg-top) 70%);
+  z-index: 50;
+}
+
+#countdown-number {
+  font-size: 14rem;
+  font-weight: 900;
+  color: var(--accent3);
+  text-shadow: 0 0 40px rgba(255, 212, 0, 0.6);
+  animation: pulse-count 0.3s ease;
+}
+
+@keyframes pulse-count {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#ready-players .avatar { margin: 0 auto 0.4rem; }
+#ready-players .ready-card { text-align: center; }
+
+#hud-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  gap: 0.6rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+  justify-content: center;
+}
+
+.hud-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(20, 8, 40, 0.75);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  min-width: 140px;
+}
+
+.hud-chip .avatar { width: 2.2rem; height: 2.2rem; font-size: 1.2rem; border-width: 2px; }
+.hud-chip .hud-info { line-height: 1.15; }
+.hud-chip .hud-name { font-weight: 900; font-size: 0.95rem; }
+.hud-chip .hud-score { font-size: 1.1rem; font-weight: 900; color: var(--accent3); }
+
+.stage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#ref-video {
+  width: 100%;
+  height: 36vh;
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+
+.camera-pane {
+  position: relative;
+  flex: 1;
+  background: #000;
+  overflow: hidden;
+}
+
+#webcam-video, #overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* "contain" (not "cover") so the camera pane never crops what the
+     webcam actually captured -- cropping was the reason full bodies got
+     cut off before. The tradeoff is letterboxing (black bars) when the
+     pane's aspect ratio doesn't match the camera's, which is the correct
+     tradeoff: better to see your whole body with bars than to see more
+     frame with your feet cut off. */
+  object-fit: contain;
+}
+
+#webcam-video {
+  transform: scaleX(-1); /* mirror the raw feed for a natural "look in a mirror" experience */
+}
+
+#popup-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.judgment-popup {
+  position: absolute;
+  font-weight: 900;
+  font-size: 1.6rem;
+  transform: translate(-50%, -50%);
+  animation: pop-float 0.7s ease forwards;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+@keyframes pop-float {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -130%) scale(1); }
+}
+
+.zone-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255,255,255,0.25);
+  z-index: 5;
+}
+
+.zone-label {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  font-weight: 900;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  z-index: 6;
+  background: rgba(0,0,0,0.5);
+}
+
+.camera-check-box {
+  width: min(85vw, 380px);
+  aspect-ratio: 3 / 4;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 3px solid var(--accent);
+  margin: 1rem 0;
+}
+
+#camera-check-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+#quit-bar {
+  position: absolute;
+  bottom: 0.8rem;
+  right: 1rem;
+  z-index: 20;
+}
+
+#quit-bar button {
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  opacity: 0.85;
+}

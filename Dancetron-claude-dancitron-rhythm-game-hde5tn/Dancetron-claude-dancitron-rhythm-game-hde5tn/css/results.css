@@ -1,0 +1,63 @@
+/* Results-screen-only styling: big, readable ranking rows for "read it
+   from across the room" leaderboard energy. */
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 1rem 1.4rem;
+  margin-bottom: 0.8rem;
+  border: 2px solid rgba(255,255,255,0.06);
+  animation: rank-in 0.4s ease backwards;
+}
+
+.rank-row.first { border-color: var(--accent3); box-shadow: 0 0 25px rgba(255,212,0,0.25); }
+.rank-row.second { border-color: #c9c9c9; }
+.rank-row.third { border-color: #cd8a4d; }
+
+@keyframes rank-in {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.rank-number {
+  font-size: 2rem;
+  font-weight: 900;
+  width: 3rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.rank-row.first .rank-number { color: var(--accent3); }
+.rank-row.second .rank-number { color: #c9c9c9; }
+.rank-row.third .rank-number { color: #cd8a4d; }
+
+.rank-info { flex: 1; min-width: 140px; }
+.rank-name { font-size: 1.3rem; font-weight: 900; }
+.rank-judgments { display: flex; gap: 0.7rem; font-size: 0.85rem; flex-wrap: wrap; margin-top: 0.2rem; }
+.rank-judgments span.perfect { color: var(--accent3); }
+.rank-judgments span.great { color: var(--accent); }
+.rank-judgments span.good { color: var(--good); }
+.rank-judgments span.miss { color: var(--bad); }
+
+.rank-score {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent3);
+  min-width: 110px;
+  text-align: right;
+}
+
+.all-time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.all-time-row:last-child { border-bottom: none; }
+.all-time-rank { width: 2rem; color: var(--text-dim); font-weight: 700; }
+.all-time-score { margin-left: auto; font-weight: 900; color: var(--accent); }

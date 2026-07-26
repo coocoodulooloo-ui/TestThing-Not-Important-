@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1a0b3a" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <title>Dancitron — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">💃 Dancitron<span class="dot">.</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="songs.html">Songs</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container center">
+      <h1>🕺 DANCITRON 🕺</h1>
+      <p class="muted" style="font-size:1.2rem; max-width:640px; margin:0 auto 2rem;">
+        Stand in front of the camera. Dance along with the video. Get scored
+        in real time — Perfect, Great, Good, or Miss. Up to 6 players, one
+        webcam, zero networking.
+      </p>
+
+      <div class="grid cols-3 mt-lg">
+        <div class="card center">
+          <h2>1. 🙋 Pick Players</h2>
+          <p class="muted">Everyone creates or picks their profile.</p>
+          <a class="btn mt" href="profiles.html">Profiles →</a>
+        </div>
+        <div class="card center">
+          <h2>2. 🎵 Pick a Song</h2>
+          <p class="muted">Choose a track and a difficulty.</p>
+          <a class="btn accent2 mt" href="songs.html">Songs →</a>
+        </div>
+        <div class="card center">
+          <h2>3. 🏆 Dance & Score</h2>
+          <p class="muted">Play, get judged, see the leaderboard.</p>
+          <a class="btn secondary mt" href="profiles.html">Start →</a>
+        </div>
+      </div>
+
+      <div class="card mt-lg" style="text-align:left;">
+        <h3>How it works</h3>
+        <p class="muted">
+          Dancitron uses <strong>TensorFlow.js</strong> and the
+          <strong>MoveNet MultiPose</strong> AI model to detect up to 6
+          people's body positions from a single webcam frame, in real time,
+          entirely in your browser. Your video never leaves your computer —
+          there's no server, no upload, no account.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Dancitron — a local, browser-only dance game. No data leaves your device.
+    · <a href="choreo-editor.html">Choreography Editor (dev tool)</a>
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/pwa-register.js"></script>
+</body>
+</html>

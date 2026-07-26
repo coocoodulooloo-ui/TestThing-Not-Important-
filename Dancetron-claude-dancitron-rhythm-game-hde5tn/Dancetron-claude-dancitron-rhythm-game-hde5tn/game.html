@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1a0b3a" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <title>Dancitron — Dance!</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <!-- TensorFlow.js + the pose-detection model library. Vendored locally
+       (vendor/) rather than pulled from a CDN at runtime, so the game
+       works fully offline once the repo is cloned/deployed. These attach
+       `tf` and `poseDetection` to window; js/pose-detector.js just uses
+       those globals. See README.md "Updating the AI model libraries" to
+       re-vendor a newer version. -->
+  <script src="vendor/tf.min.js"></script>
+  <script src="vendor/pose-detection.min.js"></script>
+</head>
+<body class="game-body">
+  <div id="loading-screen" class="overlay-screen">
+    <h1>Loading AI dancer brain… 🧠</h1>
+    <p class="muted" id="loading-status">Starting up TensorFlow.js…</p>
+  </div>
+
+  <div id="ready-screen" class="overlay-screen hidden">
+    <h1 id="song-title-display">Get Ready!</h1>
+    <p class="muted">
+      Stand where you can be seen. Each player gets one zone on screen, left
+      to right, in the order shown below.
+    </p>
+    <div id="ready-players" class="flex gap wrap center" style="justify-content:center;"></div>
+    <button id="begin-btn" class="mt-lg accent2">I'm Ready — Start Camera 📷</button>
+  </div>
+
+  <div id="camera-check-screen" class="overlay-screen hidden">
+    <h1>Can we see you? 🕺</h1>
+    <p class="muted">
+      Step back (and adjust the camera's angle if you can) until your whole
+      body — head to feet — fits in the box below. How much of you fits
+      depends on where the camera is physically pointed, so this is the
+      easiest way to check before you start.
+    </p>
+    <div class="camera-check-box">
+      <video id="camera-check-video" playsinline autoplay muted></video>
+    </div>
+    <button id="camera-check-continue-btn" class="accent2">Looks Good — Let's Dance!</button>
+  </div>
+
+  <div id="countdown-screen" class="overlay-screen hidden">
+    <div id="countdown-number">3</div>
+  </div>
+
+  <div id="camera-error" class="overlay-screen hidden">
+    <h1>📷 Camera access needed</h1>
+    <p class="muted" id="camera-error-msg">Dancitron couldn't access your webcam.</p>
+    <a href="songs.html" class="btn secondary mt">← Back to Songs</a>
+  </div>
+
+  <div id="gameplay-screen" class="hidden">
+    <div id="hud-bar" class="flex wrap"></div>
+
+    <div class="stage">
+      <video id="ref-video" playsinline></video>
+      <div class="camera-pane">
+        <video id="webcam-video" playsinline autoplay muted></video>
+        <canvas id="overlay-canvas"></canvas>
+        <div id="popup-layer"></div>
+      </div>
+    </div>
+
+    <div id="quit-bar">
+      <button id="quit-btn" class="danger">✕ Quit Song</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+  <script type="module" src="js/pwa-register.js"></script>
+</body>
+</html>

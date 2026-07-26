@@ -1,0 +1,55 @@
+/* Choreography editor layout — a two-pane dev-tool screen, not styled to
+   match the party-mode "readable from across the room" pages since this
+   is used up close, at a desk, by whoever is authoring songs. */
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .editor-layout { grid-template-columns: 1fr; }
+}
+
+.video-wrap {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#editor-video, #editor-canvas {
+  width: 100%;
+  display: block;
+}
+
+#editor-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.keyframe-list {
+  max-height: 420px;
+  overflow-y: auto;
+  margin-top: 0.8rem;
+}
+
+.keyframe-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.keyframe-row:hover { background: var(--panel-light); }
+
+.keyframe-row button {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  margin-left: auto;
+}

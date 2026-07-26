@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1a0b3a" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <title>Dancitron — Song Select</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">💃 Dancitron<span class="dot">.</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="profiles.html">Profiles</a>
+      <a href="songs.html">Songs</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="center">Pick a Song</h1>
+      <p class="muted center" id="players-summary"></p>
+
+      <div id="song-grid" class="grid cols-3 mt-lg"></div>
+
+      <div class="card mt-lg">
+        <h3>Difficulty</h3>
+        <p class="muted">
+          Difficulty changes how <strong>lenient</strong> the scoring is —
+          your moves don't need to match the choreography as precisely on
+          Easy as they do on Hard. (A future improvement could also swap in
+          simplified choreography for Easy; today only scoring leniency is
+          implemented.)
+        </p>
+        <div class="flex gap wrap" id="difficulty-picker">
+          <button data-diff="easy" class="secondary">😌 Easy</button>
+          <button data-diff="medium" class="secondary">🙂 Medium</button>
+          <button data-diff="hard" class="secondary">🔥 Hard</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="start-btn" class="accent2" disabled>Start Dancing! 💃</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">Dancitron — see README.md "Adding a new song" to add your own tracks.</footer>
+
+  <script type="module" src="js/songs-page.js"></script>
+  <script type="module" src="js/pwa-register.js"></script>
+</body>
+</html>
